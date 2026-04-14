@@ -90,17 +90,11 @@ wss.on('connection', (ws, req) => {
               // Same device reconnecting - allow it anytime
               console.log(`User ${username} reconnecting from same device (${deviceId})`);
 
-              // Close old websocket if still open
-              try {
-                if (existingSession.ws.readyState === WebSocket.OPEN) {
-                  existingSession.ws.close(1000, 'Reconnected from same device');
-                }
-              } catch (e) {
-                // Ignore errors closing old connection
-              }
-              clients.delete(existingSession.ws);
-
-              // Update session with new websocket
+              // Just update the session with the new websocket
+              // Don't close the old one - let it timeout naturally to avoid triggering reconnect loops
+              const oldWs = existingSession.ws;
+              clients.delete(oldWs);
+              
               existingSession.ws = ws;
               existingSession.isConnected = true;
               existingSession.lastSeen = new Date().toISOString();
