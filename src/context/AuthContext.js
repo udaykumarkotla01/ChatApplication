@@ -176,8 +176,8 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const logout = useCallback(async (reason = null, message = null) => {
-    // If kicked due to new session elsewhere or auth error, store the reason
-    if ((reason === 'session_kicked' || reason === 'auth_error') && message) {
+    // If kicked due to new session elsewhere, login rejected, or auth error, store the reason
+    if ((reason === 'session_kicked' || reason === 'auth_error' || reason === 'login_rejected') && message) {
       try {
         await AsyncStorage.setItem(SESSION_KICKED_KEY, JSON.stringify({
           reason,
@@ -190,7 +190,7 @@ export const AuthProvider = ({ children }) => {
       if (reason === 'auth_error') {
         setError(message); // Show as error on login screen
       } else {
-        setLogoutReason(message); // Show as alert for kicked
+        setLogoutReason(message); // Show as alert for kicked or login_rejected
       }
     } else {
       setLogoutReason(null);

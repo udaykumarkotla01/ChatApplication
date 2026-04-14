@@ -206,6 +206,11 @@ class RealWebSocketService {
         // Server rejected the connection (username already in use)
         this.emit('auth_error', data);
         break;
+      case 'login_rejected':
+        // User already logged in from another device
+        this.sessionKicked = true;
+        this.emit('login_rejected', data);
+        break;
       case 'session_kicked':
         // User logged in from another device/browser
         this.sessionKicked = true;
@@ -347,6 +352,13 @@ export const WebSocketProvider = ({ children }) => {
           // Server rejected auth - username already in use
           // Trigger logout with the error message
           logout('auth_error', data.message || 'This username is already logged in. Please choose a different username.');
+        }),
+        wsService.on('login_rejected', (data) => {
+          // User already logged in from another device
+          setSessionKickedReason(data.message);
+          setConnected(false);
+          // Trigger logout with the rejection reason
+          logout('login_rejected', data.message);
         }),
         wsService.on('disconnected', () => {
           setConnected(false);

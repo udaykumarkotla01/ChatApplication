@@ -118,24 +118,17 @@ wss.on('connection', (ws, req) => {
               console.log(`User ${username} reconnected to session ${existingSession.sessionId}`);
               break; // Exit switch - session already exists
             } else {
-              // Different device trying to use same username while session is active - kick existing
-              console.log(`User ${username} logging in from different device, kicking previous session`);
+              // Different device trying to use same username while session is active - REJECT
+              console.log(`User ${username} already logged in from different device, rejecting new login attempt`);
 
-              // Notify the existing session it's being kicked
-              try {
-                if (existingSession.ws.readyState === WebSocket.OPEN) {
-                  existingSession.ws.send(JSON.stringify({
-                    type: 'session_kicked',
-                    message: 'You have been logged out because someone else logged in with your username.',
-                  }));
-                  existingSession.ws.close(1000, 'Logged in from another device');
-                }
-              } catch (e) {
-                // Ignore errors
-              }
-              clients.delete(existingSession.ws);
-              activeSessions.delete(username);
-              // Fall through to create new session below
+              // Reject the new login attempt
+              ws.send(JSON.stringify({
+                type: 'login_rejected',
+                reason: 'already_logged_in',
+                message: 'This username is already logged in from another device. Please logout from the other device first.',
+              }));
+              ws.close(1000, 'Login rejected - already logged in elsewhere');
+              break; // Exit without creating new session
             }
           }
 
