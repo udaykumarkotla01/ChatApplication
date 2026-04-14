@@ -1,0 +1,8 @@
+{
+  "android": {
+    "package": "com.anonymous.chatserver"
+  },
+  "ios": {
+    "bundleIdentifier": "com.anonymous.chatserver"
+  }
+}

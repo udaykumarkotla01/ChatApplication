@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(timeout 5 node index.js)",
+      "Bash(node index.js)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(pkill -f \"node index.js\")",
+      "Bash(awk '{print $2}')",
+      "Bash(ipconfig getifaddr:*)",
+      "Bash(node server/index.js)",
+      "Bash(curl -s http://192.168.31.58:3000)",
+      "Bash(npx expo:*)"
+    ]
+  }
+}

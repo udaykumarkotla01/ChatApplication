@@ -1,0 +1,17 @@
+{
+  "name": "chat-server",
+  "version": "1.0.0",
+  "description": "WebSocket chat server for real-time messaging",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node test-client.js"
+  },
+  "dependencies": {
+    "ws": "^8.17.0",
+    "expo": "~55.0.14",
+    "react": "19.2.0",
+    "react-native": "0.83.4"
+  }
+}
